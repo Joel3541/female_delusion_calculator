@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Far From Average - Female Delusion Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+
+    tailwind.config = {
+      darkMode: 'class',
+    }
+
+  </script>
+
+</head>
+
+
+<body class="bg-pink-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col items-center justify-center p-4 space-y-4">
+
+  <!-- 🌙 Dark Mode Toggle -->
+  <div class="absolute top-4 right-4">
+    <label class="flex items-center gap-2 cursor-pointer">
+      <span>🌞</span>
+      <input id="darkToggle" type="checkbox" class="hidden">
+      <span class="relative inline-block w-10 h-6 rounded-full bg-gray-300 dark:bg-gray-600">
+        <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform dark:translate-x-4"></span>
+      </span>
+      <span>🌙</span>
+    </label>
+  </div>
+
+
+  <!-- 💯 HEADINGS OUTSIDE FORM BOX -->
+  <div class="text-center">
+    <h1 class="text-4xl font-extrabold text-pink-600 dark:text-pink-400">Far From Average💯📈</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-300">Female Delusion Calculator</p>
+    <br>
+    <p class="text-lg font-bold text-gray-600 dark:text-gray-300">This calculator shows you the odds of finding your dream man.</p>
+  </div>
+  <br>
+
+
+  <!-- ✅ FORM BOX STAYS THE SAME (unchanged) -->
+  <div class="bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-8 max-w-md w-full">
+    <form id="delusionForm" class="space-y-4">
+
+      <!-- All your form fields remain here -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">Minimum Age</label>
+          <input type="number" name="min_age" min="18" max="99" placeholder="Enter minimum age" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Maximum Age</label>
+          <input type="number" name="max_age" min="18" max="99" placeholder="Enter maximum age" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Minimum Height (in feet)</label>
+        <input type="number" name="height_feet" min="4.5" max="7.0" step="0.1" placeholder="Enter minimum height" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Preferred Race(s)</label>
+        <div class="flex flex-wrap gap-2 mt-1">
+          <label><input type="checkbox" name="race" value="White" /> White</label>
+          <label><input type="checkbox" name="race" value="Black" /> Black</label>
+          <label><input type="checkbox" name="race" value="Hispanic" /> Hispanic</label>
+          <label><input type="checkbox" name="race" value="Asian" /> Asian</label>
+          <label><input type="checkbox" name="race" value="Other" /> Other</label>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Minimum Education</label>
+        <select name="education" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
+          <option value="highschool">High School</option>
+          <option value="bachelor">Bachelor's</option>
+          <option value="master">Master's</option>
+          <option value="phd">PhD</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium">Minimum Income ($USD)</label>
+        <input type="number" name="income" min="10000" step="1000" placeholder="Enter minimum income" class="w-full border rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label><input type="checkbox" name="exclude_married" /> Exclude Married</label>
+        <label><input type="checkbox" name="exclude_obese" /> Exclude Obese</label>
+      </div>
+
+      <!-- Smaller button width -->
+      <div class="flex justify-center">
+        <button type="submit" class="bg-pink-600 text-white py-2 px-6 rounded hover:bg-pink-700 font-semibold">
+          Build Your Man
+        </button>
+      </div>
+    </form>
+
+    <div id="sourceNote" class="mt-6 text-xs text-gray-400 dark:text-gray-500 text-center">
+      Data sourced from global stats including <a class="underline" href="https://www.census.gov" target="_blank">US Census</a>, <a class="underline" href="https://worldpopulationreview.com" target="_blank">World Population Review</a> &amp; <a class="underline" href="https://www.un.org/en" target="_blank">UN Data</a>.
+    </div>
+  </div>
+
+
+  <div id="resultModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl max-w-sm w-full relative">
+      <button id="closeModal" class="absolute top-2 right-3 text-gray-500 hover:text-white text-xl font-bold">&times;</button>
+      <h2 class="font-bold text-xl text-center mb-4">Results Are In 💥</h2>
+      <p id="resultText" class="text-center"></p>
+    </div>
+  </div>
+
+  <script src="js/index.js"></script>
+
+</body>
+</html>
